@@ -1,0 +1,11 @@
+target/
+*.log
+
+# Local data created while running the app.
+data/*.json
+!data/.gitkeep
+
+# Local editor and environment files.
+.env
+.idea/
+.vscode/

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance and Investment Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- The header gives the page a clear title without adding extra app logic -->
+    <header class="top-bar">
+        <h1>Personal Finance and Investment Dashboard</h1>
+    </header>
+
+    <main class="dashboard">
+        <!-- Left side: all values the user can type or change -->
+        <section class="form-area" aria-label="Financial inputs">
+            <form id="financeForm">
+                <div class="section-heading">
+                    <h2>Monthly Income</h2>
+                </div>
+                <div class="field-grid">
+                    <label>
+                        Paycheck
+                        <input id="paycheckIncome" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Side Income
+                        <input id="sideIncome" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Other Income
+                        <input id="otherIncome" type="number" min="0" step="0.01">
+                    </label>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Monthly Expenses</h2>
+                </div>
+                <div class="field-grid">
+                    <label>
+                        Rent or Mortgage
+                        <input id="rentExpense" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Groceries
+                        <input id="groceriesExpense" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Utilities
+                        <input id="utilitiesExpense" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Transportation
+                        <input id="transportationExpense" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Insurance
+                        <input id="insuranceExpense" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Subscriptions
+                        <input id="subscriptionsExpense" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Entertainment
+                        <input id="entertainmentExpense" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Debt Payments
+                        <input id="debtExpense" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Other Expenses
+                        <input id="otherExpense" type="number" min="0" step="0.01">
+                    </label>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Savings and Projection</h2>
+                </div>
+                <div class="field-grid">
+                    <label>
+                        Savings APY %
+                        <input id="savingsApy" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Initial Balance
+                        <input id="initialBalance" type="number" min="0" step="0.01">
+                    </label>
+                    <label>
+                        Projection Years
+                        <input id="projectionYears" type="number" min="0" max="40" step="1">
+                    </label>
+                </div>
+
+                <div class="section-heading alpaca-heading">
+                    <h2>Alpaca API Setup</h2>
+                </div>
+                <div class="field-grid">
+                    <label>
+                        API ID Key
+                        <input id="alpacaKeyId" type="password" autocomplete="off">
+                    </label>
+                    <label>
+                        Secret Key
+                        <input id="alpacaSecretKey" type="password" autocomplete="off">
+                    </label>
+                    <div class="credential-actions">
+                        <span id="alpacaStatus">API keys not checked yet.</span>
+                        <button type="button" id="saveAlpacaButton">Save API Keys</button>
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="button" id="loadProfileButton">Load Profile</button>
+                    <button type="button" id="saveProfileButton">Save Profile</button>
+                    <button type="button" id="resetButton">Reset</button>
+                    <button type="button" id="refreshMarketButton">Refresh Market Data</button>
+                    <button type="button" id="analyzeButton" class="primary-button">Analyze</button>
+                </div>
+
+                <!-- Hidden input used by the Load Profile button to open a JSON file picker -->
+                <input id="profileFileInput" class="hidden-file-input" type="file" accept="application/json,.json">
+            </form>
+        </section>
+
+        <!-- Right side: values calculated by Java and displayed by JavaScript -->
+        <section class="results-area" aria-label="Financial results">
+            <div class="section-heading">
+                <h2>Summary</h2>
+            </div>
+            <div class="summary-grid">
+                <div>
+                    <span>Total Income</span>
+                    <strong id="totalIncome">$0.00</strong>
+                </div>
+                <div>
+                    <span>Total Expenses</span>
+                    <strong id="totalExpenses">$0.00</strong>
+                </div>
+                <div>
+                    <span>Monthly Surplus</span>
+                    <strong id="monthlySurplus">$0.00</strong>
+                </div>
+                <div>
+                    <span>Savings Rate</span>
+                    <strong id="savingsRate">0%</strong>
+                </div>
+            </div>
+
+            <div class="split-results">
+                <div>
+                    <h3>Top 5 Spending Categories</h3>
+                    <ol id="topCategories" class="plain-list"></ol>
+                </div>
+                <div>
+                    <h3>Expense Chart</h3>
+                    <div class="chart-box small-chart">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <h2>Investment Comparison</h2>
+            </div>
+            <div class="market-grid">
+                <div>
+                    <span>SPY</span>
+                    <strong id="spyPrice">Waiting</strong>
+                    <small id="spyDetails">S&P 500 ETF</small>
+                </div>
+                <div>
+                    <span>DIA</span>
+                    <strong id="diaPrice">Waiting</strong>
+                    <small id="diaDetails">Dow ETF</small>
+                </div>
+                <div>
+                    <span>QQQ</span>
+                    <strong id="qqqPrice">Waiting</strong>
+                    <small id="qqqDetails">Nasdaq-100 ETF</small>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <h2 id="projectionHeading">Savings vs ETF Projection: 5 years</h2>
+            </div>
+            <div class="chart-box projection-chart">
+                <canvas id="projectionChart"></canvas>
+            </div>
+            <div id="projectionSummary" class="projection-summary"></div>
+
+            <div class="section-heading">
+                <h2>JSON Preview</h2>
+            </div>
+            <!-- This makes the JSON exchange visible for the project requirements -->
+            <pre id="jsonPreview" class="json-preview">{}</pre>
+        </section>
+    </main>
+
+    <script src="/vendor/chart.umd.min.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>
