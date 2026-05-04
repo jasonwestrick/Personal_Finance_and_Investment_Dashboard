@@ -80,5 +80,6 @@ The investment projections are estimates based on historical ETF returns from th
 
 ## Known Issues
 When a user enters a string of multiple zeros in an input field, they are all displayed instead of a single zero.
+
 Not all possible cases have been tested for all inputs, so be wary of unexpected behavior with extreme values.
 
