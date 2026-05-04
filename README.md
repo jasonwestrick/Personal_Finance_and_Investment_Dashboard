@@ -13,10 +13,22 @@ This is a simple local web app for my software engineering class project. It use
 
 ## Run the App
 
+Before running the app, make sure Java 11 or newer is installed:
+
+```powershell
+java -version
+```
+
 From this project folder, run:
 
 ```powershell
 .\mvnw.cmd exec:java
+```
+
+On macOS or Linux, run:
+
+```sh
+sh ./mvnw exec:java
 ```
 
 Then open the following in a browser:
@@ -25,7 +37,7 @@ Then open the following in a browser:
 http://localhost:8080
 ```
 
-The first run may take a little longer because Maven downloads the project dependencies.
+The first run may take a little longer because the Maven Wrapper downloads Maven and the project dependencies.
 
 To stop the app, either close the terminal or go back to the terminal and press:
 
@@ -82,4 +94,3 @@ The investment projections are estimates based on historical ETF returns from th
 When a user enters a string of multiple zeros in an input field, they are all displayed instead of a single zero.
 
 Not all possible cases have been tested for all inputs, so be wary of unexpected behavior with extreme values.
-
