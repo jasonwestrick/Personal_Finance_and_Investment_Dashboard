@@ -22,13 +22,13 @@ java -version
 From this project folder, run:
 
 ```powershell
-.\mvnw.cmd exec:java
+.\mvnw.cmd compile exec:java
 ```
 
 On macOS or Linux, run:
 
 ```sh
-sh ./mvnw exec:java
+sh ./mvnw compile exec:java
 ```
 
 Then open the following in a browser:
@@ -37,7 +37,7 @@ Then open the following in a browser:
 http://localhost:8080
 ```
 
-The first run may take a little longer because the Maven Wrapper downloads Maven and the project dependencies.
+The first run may take a little longer because the Maven Wrapper downloads Maven, downloads the project dependencies, and compiles the Java code.
 
 To stop the app, either close the terminal or go back to the terminal and press:
 
